@@ -32,7 +32,7 @@ export default function RequestDelivery() {
         <div className="pointer-events-none bg-cyan-400/12 absolute inset-0" />
         <div className="pointer-events-none opacity-20 bg-white/4 absolute inset-0" />
         <header className="sticky z-50 backdrop-blur-xl bg-neutral-950/80 border-white/60 border-t-0 border-r-0 border-b-1 border-l-0 border-solid top-0">
-          <div className="max-w-[1920px] flex mx-auto px-8 justify-between items-center w-full h-20">
+          <div className="max-w-[1920px] flex mx-auto px-4 md:px-8 justify-between items-center w-full h-20">
             <div className="flex items-center gap-4">
               <div className="size-9 shadow-[0_0_30px_rgba(34,211,238,0.25)] rounded-full bg-neutral-200 text-neutral-900 flex justify-center items-center">
                 <Sparkles className="size-4" />
@@ -63,16 +63,16 @@ export default function RequestDelivery() {
             </div>
           </div>
         </header>
-        <main className="max-w-[1920px] flex mx-auto p-8 flex-col gap-12 w-full">
-          <section className="grid grid-cols-12 gap-8">
+        <main className="max-w-[1920px] flex mx-auto p-4 md:p-8 flex-col gap-6 md:gap-12 w-full">
+          <section className="grid grid-cols-1 gap-6 md:gap-8">
             <div className="col-span-12">
-              <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/80 border-white/70 border-0 border-solid p-8 gap-6">
+              <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/80 border-white/70 border-0 border-solid p-5 md:p-8 gap-4 md:gap-6">
                 <CardHeader className="p-0 gap-3">
                   <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px] flex items-center gap-2">
                     <MapPinned className="size-4 text-cyan-400" />
                     Request a delivery
                   </div>
-                  <CardTitle className="font-semibold text-4xl leading-10 tracking-tight">What do you need delivered?</CardTitle>
+                  <CardTitle className="font-semibold text-2xl md:text-4xl leading-tight md:leading-10 tracking-tight">What do you need delivered?</CardTitle>
                   <CardDescription className="max-w-2xl text-[#a1a1a1] text-sm leading-5">
                     Tell us where it starts, where it ends, and what kind of ride fits best. The network will estimate the fastest match in real time.
                   </CardDescription>
@@ -90,28 +90,28 @@ export default function RequestDelivery() {
                   </div>
                   <div className="grid gap-3">
                     <Label className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Package size / type</Label>
-                    <div className="grid grid-cols-3 gap-3">
-                      <Button variant="outline" onClick={() => setVehicle("car")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "car" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+                      <Button variant="outline" onClick={() => setVehicle("car")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-16 md:h-20 ${vehicle === "car" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <CarFront className="size-5 text-cyan-400" />
                         <span className="text-xs leading-4">Car</span>
                       </Button>
-                      <Button variant="outline" onClick={() => setVehicle("bike")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "bike" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
+                      <Button variant="outline" onClick={() => setVehicle("bike")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-16 md:h-20 ${vehicle === "bike" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Bike className="size-5 text-emerald-400" />
                         <span className="text-xs leading-4">Bike</span>
                       </Button>
-                      <Button variant="outline" onClick={() => setVehicle("moped")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "moped" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
+                      <Button variant="outline" onClick={() => setVehicle("moped")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-16 md:h-20 ${vehicle === "moped" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Scooter className="size-5 text-amber-400" />
                         <span className="text-xs leading-4">Moped</span>
                       </Button>
-                      <Button variant="outline" onClick={() => setVehicle("tricycle")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "tricycle" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
+                      <Button variant="outline" onClick={() => setVehicle("tricycle")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-16 md:h-20 ${vehicle === "tricycle" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Truck className="size-5 text-fuchsia-400" />
                         <span className="text-xs leading-4">Tricycle</span>
                       </Button>
-                      <Button variant="outline" onClick={() => setVehicle("truck")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "truck" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
+                      <Button variant="outline" onClick={() => setVehicle("truck")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-16 md:h-20 ${vehicle === "truck" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Truck className="size-5 text-blue-400" />
                         <span className="text-xs leading-4">Truck</span>
                       </Button>
-                      <Button variant="outline" onClick={() => setVehicle("walker")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "walker" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
+                      <Button variant="outline" onClick={() => setVehicle("walker")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-16 md:h-20 ${vehicle === "walker" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Footprints className="size-5 text-teal-400" />
                         <span className="text-xs leading-4">Walker</span>
                       </Button>
@@ -152,7 +152,7 @@ export default function RequestDelivery() {
             </div>
             <div className="col-span-12">
               <div className="grid gap-6">
-                <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/80 border-white/70 border-0 border-solid p-4 gap-4 overflow-hidden">
+                <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/80 border-white/70 border-0 border-solid p-3 md:p-4 gap-3 md:gap-4 overflow-hidden">
                   <CardHeader className="p-2 gap-2">
                     <div className="flex justify-between items-center">
                       <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Real-time map</div>
@@ -184,13 +184,13 @@ export default function RequestDelivery() {
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/80 border-white/70 border-0 border-solid p-6 gap-5">
+                <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/80 border-white/70 border-0 border-solid p-4 md:p-6 gap-4 md:gap-5">
                   <CardHeader className="p-0 gap-2">
                     <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Courier summary</div>
                     <CardTitle className="font-semibold text-2xl leading-8 tracking-tight">Ready to confirm</CardTitle>
                   </CardHeader>
                   <CardContent className="grid p-0 gap-5">
-                    <div className="rounded-2xl bg-neutral-950/50 border-white/10 border-1 border-solid flex p-4 items-center gap-4">
+                    <div className="rounded-2xl bg-neutral-950/50 border-white/10 border-1 border-solid flex flex-col sm:flex-row p-4 items-start sm:items-center gap-3 sm:gap-4">
                       <div className="size-14 rounded-2xl bg-neutral-800 text-neutral-50 flex justify-center items-center">
                         <Bike className="size-6" />
                       </div>
@@ -218,7 +218,7 @@ export default function RequestDelivery() {
                         <span className="font-semibold text-cyan-300">Optimized</span>
                       </div>
                     </div>
-                    <Button onClick={() => navigate("/confirmed")} className="font-semibold shadow-[0_0_28px_rgba(34,211,238,0.28)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 h-14 cursor-pointer">
+                    <Button onClick={() => navigate("/confirmed")} className="font-semibold shadow-[0_0_28px_rgba(34,211,238,0.28)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 h-12 md:h-14 cursor-pointer">
                       <CheckCircle2 className="size-5 mr-2" />
                       Confirm delivery
                     </Button>

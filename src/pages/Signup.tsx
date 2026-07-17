@@ -4,6 +4,7 @@ import { Apple, MapPinned, Send, Sparkles, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import MobileMenu from "@/components/MobileMenu";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ export default function Signup() {
         <div className="pointer-events-none bg-green-500/12 absolute inset-0" />
         <div className="pointer-events-none opacity-35 bg-white/5 absolute inset-0" />
         <div className="pointer-events-none bg-black/18 absolute inset-0" />
-        <header className="relative z-20 backdrop-blur-xl bg-neutral-950/70 border-white/60 border-t-0 border-r-0 border-b-1 border-l-0 border-solid flex px-8 py-4 justify-between items-center">
+        <header className="relative z-20 backdrop-blur-xl bg-neutral-950/70 border-white/60 border-t-0 border-r-0 border-b-1 border-l-0 border-solid flex px-4 md:px-8 py-4 justify-between items-center">
           <div className="flex items-center gap-4">
             <div className="size-8 shadow-[0_0_24px_rgba(255,255,255,0.12)] rounded-lg bg-neutral-200 text-neutral-900 flex justify-center items-center">
               <Sparkles className="size-4" />
@@ -25,29 +26,30 @@ export default function Signup() {
               <span className="uppercase text-[#a1a1a1] text-[10px] tracking-[5.6px]">Community Network</span>
             </div>
           </div>
-          <nav className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-8">
+          <nav className="hidden md:flex text-[#a1a1a1] text-sm leading-5 items-center gap-8">
             <Link to="/" className="relative text-neutral-50 hover:text-white no-underline">Platform</Link>
             <Link to="/request" className="hover:text-neutral-50 no-underline">Modes</Link>
             <Link to="/dashboard" className="hover:text-neutral-50 no-underline">Network</Link>
             <Link to="/tracking" className="hover:text-neutral-50 no-underline">Story</Link>
             <Link to="/bidding" className="hover:text-neutral-50 no-underline">Cities</Link>
           </nav>
-          <div className="flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-6">
             <Link to="/login" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Log in</Link>
 <Link to="/dashboard" className="no-underline"><Button className="shadow-[0_0_30px_rgba(255,255,255,0.12)] rounded-full bg-neutral-200 text-neutral-900 px-5 py-2">
               <Send className="size-4 mr-2" />
               Start delivering
             </Button></Link>
           </div>
+          <MobileMenu navItems={[{ label: "Home", path: "/" }, { label: "Request Delivery", path: "/request" }, { label: "Live Tracking", path: "/tracking" }, { label: "Dashboard", path: "/dashboard" }]} />
         </header>
         <main className="relative z-10">
-          <section className="relative px-8 pt-20 pb-24">
+          <section className="relative px-4 md:px-8 pt-12 md:pt-20 pb-16 md:pb-24">
             <div className="max-w-7xl text-center flex mx-auto flex-col items-center">
               <div className="inline-flex backdrop-blur-md uppercase rounded-full bg-neutral-900/70 text-[#a1a1a1] text-[11px] tracking-[5.6px] border-white/70 border-1 border-solid mb-6 px-4 py-2 items-center gap-2">
                 <span className="size-1.5 shadow-[0_0_12px_rgba(74,222,128,0.8)] rounded-full bg-emerald-400" />
                 Live dispatch · 12,483 couriers active
               </div>
-              <h1 className="max-w-4xl font-semibold text-neutral-50 text-6xl leading-15 tracking-tight">
+              <h1 className="max-w-4xl font-semibold text-neutral-50 text-3xl sm:text-4xl md:text-6xl leading-tight md:leading-15 tracking-tight">
                 <span className="block">Join the network</span>
                 <span className="block text-[#a1a1a1] mt-2">Become a courier or request a delivery in seconds</span>
               </h1>
@@ -56,7 +58,7 @@ export default function Signup() {
               </p>
             </div>
             <div className="grid max-w-5xl grid-cols-1 mx-auto mt-12 gap-8">
-              <div className="relative backdrop-blur-2xl shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_24px_80px_rgba(0,0,0,0.45)] rounded-3xl bg-neutral-900/70 border-white/70 border-1 border-solid p-8 overflow-hidden">
+              <div className="relative backdrop-blur-2xl shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_24px_80px_rgba(0,0,0,0.45)] rounded-3xl bg-neutral-900/70 border-white/70 border-1 border-solid p-5 md:p-8 overflow-hidden">
                 <div className="pointer-events-none bg-white/8 absolute inset-0" />
                 <div className="relative flex justify-between items-center gap-4">
                   <div>

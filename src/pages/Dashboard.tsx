@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import MobileMenu from "@/components/MobileMenu";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -32,17 +33,17 @@ export default function Dashboard() {
         <div className="pointer-events-none opacity-30 bg-white/4 absolute inset-0" />
         <div className="pointer-events-none bg-cyan-400/16 absolute inset-0" />
         <header className="sticky z-50 backdrop-blur-xl bg-neutral-950/70 border-white/60 border-t-0 border-r-0 border-b-1 border-l-0 border-solid top-0">
-          <div className="max-w-[1920px] flex mx-auto px-8 justify-between items-center w-full h-20">
+          <div className="max-w-[1920px] flex mx-auto px-4 md:px-8 justify-between items-center w-full h-20">
             <div className="flex items-center gap-3">
               <div className="size-9 shadow-[0_0_24px_rgba(34,211,238,0.12)] rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex justify-center items-center">
                 <Sparkles className="size-4 text-cyan-300" />
               </div>
               <div className="leading-none flex flex-col">
-                <span className="font-semibold text-lg leading-7 tracking-tight">Livry</span>
-                <span className="uppercase text-[#a1a1a1] text-[10px] tracking-[5.6px]">Courier Network</span>
+                <span className="font-semibold text-base md:text-lg leading-7 tracking-tight">Livry</span>
+                <span className="hidden sm:inline uppercase text-[#a1a1a1] text-[10px] tracking-[5.6px]">Courier Network</span>
               </div>
             </div>
-            <nav className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-8">
+            <nav className="hidden md:flex text-[#a1a1a1] text-sm leading-5 items-center gap-8">
               <Link to="/" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Platform</Link>
               <Link to="/request" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Modes</Link>
               <span className="font-semibold text-neutral-50 border-cyan-400 border-t-0 border-r-0 border-b-1 border-l-0 border-solid pb-1">Network</span>
@@ -50,24 +51,27 @@ export default function Dashboard() {
               <Link to="/bidding" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Cities</Link>
             </nav>
             <div className="flex items-center gap-3">
-              <div className="backdrop-blur-xl rounded-full bg-neutral-900/80 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-3">
-                <div className="size-8 rounded-full bg-neutral-800 border-white/10 border-1 border-solid flex justify-center items-center overflow-hidden">
-                  <User className="size-4 text-[#a1a1a1]" />
-                </div>
-                <div className="leading-none flex flex-col">
-                  <span className="font-medium text-xs leading-4">Maya R.</span>
-                  <span className="uppercase text-[#a1a1a1] text-[10px] tracking-[4.48px]">Courier</span>
+              <div className="hidden md:flex items-center gap-3">
+                <div className="backdrop-blur-xl rounded-full bg-neutral-900/80 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-3">
+                  <div className="size-8 rounded-full bg-neutral-800 border-white/10 border-1 border-solid flex justify-center items-center overflow-hidden">
+                    <User className="size-4 text-[#a1a1a1]" />
+                  </div>
+                  <div className="leading-none flex flex-col">
+                    <span className="font-medium text-xs leading-4">Maya R.</span>
+                    <span className="uppercase text-[#a1a1a1] text-[10px] tracking-[4.48px]">Courier</span>
+                  </div>
                 </div>
               </div>
               <Button onClick={() => setIsOnline(!isOnline)} className={`shadow-[0_0_28px_rgba(255,255,255,0.08)] rounded-full px-5 cursor-pointer ${isOnline ? "bg-emerald-500 text-neutral-900" : "bg-neutral-200 text-neutral-900"}`}>
                 <Radio className="size-4 mr-2" />
                 {isOnline ? "Go offline" : "Go online"}
               </Button>
+              <MobileMenu navItems={[{ label: "Home", path: "/" }, { label: "Request Delivery", path: "/request" }, { label: "Live Tracking", path: "/tracking" }, { label: "Dashboard", path: "/dashboard" }, { label: "Bidding", path: "/bidding" }]} />
             </div>
           </div>
         </header>
-        <main className="max-w-[1920px] flex mx-auto px-8 py-6 gap-6 w-full">
-          <aside className="shrink-0 backdrop-blur-xl rounded-3xl bg-neutral-900/70 border-white/10 border-1 border-solid p-6 w-80">
+        <main className="max-w-[1920px] flex flex-col lg:flex-row mx-auto px-4 md:px-8 py-4 md:py-6 gap-4 md:gap-6 w-full">
+          <aside className="shrink-0 backdrop-blur-xl rounded-3xl bg-neutral-900/70 border-white/10 border-1 border-solid p-6 w-full lg:w-80">
             <div className="flex mb-6 justify-between items-center">
               <div>
                 <p className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Courier dashboard</p>
@@ -116,7 +120,7 @@ export default function Dashboard() {
               </Card>
             </div>
           </aside>
-          <section className="relative min-h-[920px] backdrop-blur-xl rounded-4xl bg-neutral-900/50 border-white/10 border-1 border-solid p-6 flex-1 overflow-hidden">
+          <section className="relative min-h-[400px] lg:min-h-[920px] backdrop-blur-xl rounded-4xl bg-neutral-900/50 border-white/10 border-1 border-solid p-6 flex-1 overflow-hidden">
             <div className="bg-cyan-400/14 absolute inset-0" />
             <div className="relative rounded-[28px] bg-neutral-950/40 border-white/10 border-1 border-solid p-5 h-full">
               <div className="rounded-[28px] absolute inset-0 overflow-hidden">
@@ -125,8 +129,8 @@ export default function Dashboard() {
                 <div className="opacity-40 bg-cyan-400/8 absolute inset-0" />
               </div>
               <div className="relative z-10 flex flex-col justify-between h-full">
-                <div className="flex justify-between items-start gap-4">
-                  <Card className="backdrop-blur-xl shadow-[0_0_40px_rgba(34,211,238,0.08)] rounded-2xl bg-neutral-900/80 border-cyan-400/20 border-0 border-solid p-4 w-80">
+                <div className="flex flex-col md:flex-row justify-between items-start gap-4">
+                  <Card className="backdrop-blur-xl shadow-[0_0_40px_rgba(34,211,238,0.08)] rounded-2xl bg-neutral-900/80 border-cyan-400/20 border-0 border-solid p-4 w-full md:w-80">
                     <CardHeader className="p-0 gap-2">
                       <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px] flex items-center gap-2">
                         <MapPinned className="size-4 text-cyan-300" />
@@ -151,7 +155,7 @@ export default function Dashboard() {
                       </div>
                     </CardContent>
                   </Card>
-                  <Card className="backdrop-blur-xl rounded-2xl bg-neutral-900/70 border-white/10 border-0 border-solid p-4 w-65">
+                  <Card className="backdrop-blur-xl rounded-2xl bg-neutral-900/70 border-white/10 border-0 border-solid p-4 w-full md:w-65">
                     <CardHeader className="p-0 gap-2">
                       <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px] flex items-center gap-2">
                         <Route className="size-4 text-cyan-300" />
@@ -172,8 +176,8 @@ export default function Dashboard() {
                     </CardContent>
                   </Card>
                 </div>
-                <div className="flex justify-between items-end gap-6">
-                  <div className="grid grid-cols-3 gap-4">
+                <div className="flex flex-col md:flex-row justify-between items-end gap-4 md:gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="backdrop-blur-xl rounded-2xl bg-neutral-900/70 border-white/10 border-1 border-solid p-4">
                       <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Pins</div>
                       <div className="font-semibold text-cyan-300 text-2xl leading-8 mt-2">18</div>
@@ -187,7 +191,7 @@ export default function Dashboard() {
                       <div className="font-semibold text-amber-300 text-2xl leading-8 mt-2">42</div>
                     </div>
                   </div>
-                  <div className="backdrop-blur-xl rounded-full bg-neutral-900/70 border-white/10 border-1 border-solid flex px-4 py-3 items-center gap-3">
+                  <div className="hidden md:flex backdrop-blur-xl rounded-full bg-neutral-900/70 border-white/10 border-1 border-solid px-4 py-3 items-center gap-3">
                     <div className="-space-x-2 flex">
                       <div className="size-8 rounded-full bg-cyan-400/30 border-neutral-950 border-1 border-solid" />
                       <div className="size-8 rounded-full bg-emerald-400/30 border-neutral-950 border-1 border-solid" />
@@ -201,7 +205,7 @@ export default function Dashboard() {
               </div>
             </div>
           </section>
-          <aside className="shrink-0 backdrop-blur-xl rounded-3xl bg-neutral-900/70 border-white/10 border-1 border-solid p-6 w-90">
+          <aside className="shrink-0 backdrop-blur-xl rounded-3xl bg-neutral-900/70 border-white/10 border-1 border-solid p-6 w-full lg:w-90">
             <div className="flex mb-5 justify-between items-center">
               <div>
                 <p className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Available jobs</p>

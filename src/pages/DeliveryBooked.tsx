@@ -21,24 +21,24 @@ export default function DeliveryBooked() {
       <div className="min-h-screen bg-cyan-400/12 text-neutral-50 w-full">
         <div className="min-h-screen max-w-[1920px] flex mx-auto flex-col w-full">
           <div className="backdrop-blur-xl bg-neutral-950/80 border-white/10 border-t-0 border-r-0 border-b-1 border-l-0 border-solid">
-            <div className="flex px-4 justify-between items-center h-16">
+            <div className="flex px-3 md:px-4 justify-between items-center h-16">
               <div className="flex items-center gap-3">
                 <div className="size-10 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_0_24px_rgba(34,211,238,0.12)] rounded-full bg-neutral-900 text-[#a1a1a1] border-white/10 border-1 border-solid flex justify-center items-center">
                   <Sparkles className="size-4" />
                 </div>
                 <div className="leading-none">
                   <div className="font-semibold text-sm leading-5 tracking-tight">Livry</div>
-                  <div className="uppercase text-[#a1a1a1] text-[10px] tracking-[7.2px]">Community Network</div>
+                  <div className="hidden sm:inline uppercase text-[#a1a1a1] text-[10px] tracking-[7.2px]">Community Network</div>
                 </div>
               </div>
-              <div className="hidden justify-center items-center gap-8">
+              <div className="hidden md:flex justify-center items-center gap-8">
                 <Link to="/" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Platform</Link>
                 <Link to="/request" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Modes</Link>
                 <Link to="/dashboard" className="font-semibold text-neutral-50 text-sm leading-5 hover:text-white no-underline">Network</Link>
                 <Link to="/tracking" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Story</Link>
                 <Link to="/bidding" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Cities</Link>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="hidden md:flex items-center gap-3">
                 <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
                   <div className="size-7 font-medium rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                   <div className="font-medium text-sm leading-5">Ari</div>
@@ -52,9 +52,9 @@ export default function DeliveryBooked() {
               </div>
             </div>
           </div>
-          <div className="flex px-4 py-6 justify-center items-start flex-1">
+          <div className="flex px-3 md:px-4 py-4 md:py-6 justify-center items-start flex-1">
             <div className="max-w-[760px] w-full">
-              <div className="backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)] rounded-[28px] bg-neutral-900/90 border-white/10 border-1 border-solid p-4">
+              <div className="backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)] rounded-[28px] bg-neutral-900/90 border-white/10 border-1 border-solid p-3 md:p-4">
                 <div className="flex flex-col gap-4">
                   <div className="text-center flex flex-col items-center gap-3">
                     <div className="inline-flex uppercase rounded-full bg-cyan-500/10 text-cyan-300 text-[11px] tracking-[7.2px] border-cyan-500/20 border-1 border-solid px-4 py-2 items-center gap-2">
@@ -62,14 +62,14 @@ export default function DeliveryBooked() {
                       Payment confirmed
                     </div>
                     <div className="space-y-2">
-                      <h1 className="font-semibold text-2xl leading-8 tracking-tight">Delivery booked</h1>
+                      <h1 className="font-semibold text-xl md:text-2xl leading-7 md:leading-8 tracking-tight">Delivery booked</h1>
                       <p className="max-w-2xl text-[#a1a1a1] text-sm leading-6 mx-auto">
                         Your payment is secured in escrow and the selected courier has been notified to begin the journey.
                       </p>
                     </div>
                   </div>
                   <div className="grid gap-4">
-                    <div className="rounded-3xl bg-neutral-950/40 border-white/10 border-1 border-solid p-4">
+                    <div className="rounded-3xl bg-neutral-950/40 border-white/10 border-1 border-solid p-3 md:p-4">
                       <div className="flex justify-between items-center gap-4">
                         <div>
                           <div className="uppercase text-[#a1a1a1] text-[11px] tracking-[7.2px]">Order summary</div>
@@ -77,7 +77,7 @@ export default function DeliveryBooked() {
                         </div>
                         <div className="font-medium rounded-full bg-emerald-500/10 text-emerald-300 text-xs leading-4 border-emerald-500/20 border-1 border-solid px-3 py-1">Paid</div>
                       </div>
-                      <div className="grid rounded-2xl bg-neutral-900/60 border-white/10 border-1 border-solid mt-4 p-4 gap-3">
+                      <div className="grid rounded-2xl bg-neutral-900/60 border-white/10 border-1 border-solid mt-4 p-3 md:p-4 gap-3">
                         <div className="flex justify-between items-start gap-4">
                           <div>
                             <div className="uppercase text-[#a1a1a1] text-[11px] tracking-[6.4px]">Route</div>
@@ -107,7 +107,7 @@ export default function DeliveryBooked() {
                         </div>
                       </div>
                     </div>
-                    <div className="grid rounded-3xl bg-neutral-950/40 border-white/10 border-1 border-solid p-4 gap-4">
+                    <div className="grid rounded-3xl bg-neutral-950/40 border-white/10 border-1 border-solid p-3 md:p-4 gap-3 md:gap-4">
                       <div className="flex justify-between items-center">
                         <div>
                           <div className="uppercase text-[#a1a1a1] text-[11px] tracking-[6.4px]">Live tracking</div>
@@ -132,7 +132,7 @@ export default function DeliveryBooked() {
                           </div>
                         </div>
                       </div>
-                      <div className="grid rounded-2xl bg-neutral-900/60 border-white/10 border-1 border-solid p-4 gap-3">
+                      <div className="grid rounded-2xl bg-neutral-900/60 border-white/10 border-1 border-solid p-3 md:p-4 gap-3">
                         <div className="flex justify-between items-center">
                           <div className="uppercase text-[#a1a1a1] text-[11px] tracking-[6.4px]">Progress</div>
                           <div className="text-[#a1a1a1] text-xs leading-4">Confirmed → En route → Delivered</div>

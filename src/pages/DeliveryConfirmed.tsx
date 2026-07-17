@@ -22,24 +22,24 @@ export default function DeliveryConfirmed() {
         <div className="pointer-events-none bg-cyan-400/10 absolute inset-0" />
         <div className="pointer-events-none bg-white absolute inset-0" />
         <header className="sticky z-50 backdrop-blur-xl bg-neutral-950/80 border-white/10 border-t-0 border-r-0 border-b-1 border-l-0 border-solid top-0">
-          <div className="max-w-[1920px] flex mx-auto px-8 justify-between items-center w-full h-20">
+          <div className="max-w-[1920px] flex mx-auto px-4 md:px-8 justify-between items-center w-full h-20">
             <div className="flex items-center gap-4">
               <div className="size-9 shadow-[0_0_30px_rgba(34,211,238,0.22)] rounded-full bg-neutral-200 text-neutral-900 flex justify-center items-center">
                 <Sparkles className="size-4" />
               </div>
               <div className="leading-none flex flex-col">
                 <span className="font-semibold text-lg leading-7 tracking-tight">Livry</span>
-                <span className="uppercase text-[#a1a1a1] text-[10px] tracking-[5.6px]">Community Network</span>
+                <span className="hidden sm:inline uppercase text-[#a1a1a1] text-[10px] tracking-[5.6px]">Community Network</span>
               </div>
             </div>
-            <nav className="hidden items-center gap-8">
+            <nav className="hidden md:flex items-center gap-8">
               <Link to="/" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Platform</Link>
               <Link to="/request" className="font-semibold text-neutral-50 text-sm leading-5 hover:text-white no-underline">Modes</Link>
               <Link to="/dashboard" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Network</Link>
               <Link to="/tracking" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Story</Link>
               <Link to="/bidding" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Cities</Link>
             </nav>
-            <div className="flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-3">
               <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
                 <div className="size-7 font-semibold rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                 <span className="text-[#a1a1a1] text-sm leading-5">Ari</span>
@@ -53,23 +53,23 @@ export default function DeliveryConfirmed() {
             </div>
           </div>
         </header>
-        <main className="max-w-[1920px] flex mx-auto p-8 flex-col gap-8 w-full">
-          <section className="grid grid-cols-12 gap-8">
+        <main className="max-w-[1920px] flex mx-auto p-4 md:p-8 flex-col gap-6 md:gap-8 w-full">
+          <section className="grid grid-cols-1 gap-6 md:gap-8">
             <div className="col-span-12">
-              <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/85 border-white/10 border-1 border-solid p-8 gap-6">
+              <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/85 border-white/10 border-1 border-solid p-5 md:p-8 gap-4 md:gap-6">
                 <CardHeader className="p-0 gap-3">
                   <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px] flex items-center gap-2">
                     <CheckCircle2 className="size-4 text-cyan-400" />
                     Delivery confirmed
                   </div>
-                  <CardTitle className="font-semibold text-4xl leading-10 tracking-tight">Your delivery is booked.</CardTitle>
+                  <CardTitle className="font-semibold text-2xl md:text-4xl leading-tight md:leading-10 tracking-tight">Your delivery is booked.</CardTitle>
                   <CardDescription className="max-w-2xl text-[#a1a1a1] text-sm leading-5">
                     The network has matched your courier and locked the route. You can track progress live, message the courier, or jump back to your deliveries at any time.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="grid p-0 gap-6">
                   <div className="grid gap-6">
-                    <div className="shadow-[0_0_0_1px_rgba(255,255,255,0.02)] rounded-3xl bg-neutral-950/50 border-white/10 border-1 border-solid p-6">
+                    <div className="shadow-[0_0_0_1px_rgba(255,255,255,0.02)] rounded-3xl bg-neutral-950/50 border-white/10 border-1 border-solid p-4 md:p-6">
                       <div className="flex justify-between items-start gap-6">
                         <div className="grid gap-2">
                           <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Order summary</div>
@@ -125,7 +125,7 @@ export default function DeliveryConfirmed() {
                         </div>
                       </div>
                     </div>
-                    <div className="grid rounded-3xl bg-neutral-950/50 border-white/10 border-1 border-solid p-6 gap-4">
+                    <div className="grid rounded-3xl bg-neutral-950/50 border-white/10 border-1 border-solid p-4 md:p-6 gap-3 md:gap-4">
                       <div className="flex justify-between items-center">
                         <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Actions</div>
                         <Badge className="rounded-full bg-cyan-500/15 text-cyan-300 px-3 py-1">Live tracking ready</Badge>
@@ -137,7 +137,7 @@ export default function DeliveryConfirmed() {
                           Track delivery
                         </Button>
                       </Link>
-                        <div className="grid grid-cols-2 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <Button onClick={() => alert("Messaging feature coming soon")} className="rounded-2xl bg-neutral-900/70 text-neutral-50 border-white/10 border-0 border-solid h-12 cursor-pointer" variant="outline">
                             <MessageCircle className="size-4 mr-2" />
                             Message courier
@@ -170,7 +170,7 @@ export default function DeliveryConfirmed() {
               </Card>
             </div>
             <div className="col-span-12">
-              <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/85 border-white/10 border-1 border-solid p-4 gap-4 overflow-hidden">
+              <Card className="shadow-2xl shadow-black/30 backdrop-blur-xl rounded-3xl bg-neutral-900/85 border-white/10 border-1 border-solid p-3 md:p-4 gap-3 md:gap-4 overflow-hidden">
                 <CardHeader className="p-2 gap-2">
                   <div className="flex justify-between items-center">
                     <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Live tracking preview</div>

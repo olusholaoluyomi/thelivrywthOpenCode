@@ -15,8 +15,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
         <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/request" element={<RequestDelivery />} />
           <Route path="/tracking" element={<LiveTracking />} />
@@ -25,8 +27,6 @@ export default function App() {
           <Route path="/confirm-pay" element={<ConfirmPay />} />
           <Route path="/booked" element={<DeliveryBooked />} />
         </Route>
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
       </Routes>
     </BrowserRouter>
   );

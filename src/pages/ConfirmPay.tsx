@@ -26,24 +26,24 @@ export default function ConfirmPay() {
       <div className="min-h-screen bg-cyan-400/12 text-neutral-50 w-full">
         <div className="min-h-screen max-w-[1920px] flex mx-auto flex-col w-full">
           <div className="backdrop-blur-xl bg-neutral-950/80 border-white/70 border-t-0 border-r-0 border-b-1 border-l-0 border-solid">
-            <div className="flex px-6 justify-between items-center h-16">
+            <div className="flex px-4 md:px-6 justify-between items-center h-16">
               <div className="flex items-center gap-3">
                 <div className="size-10 shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_0_24px_rgba(34,211,238,0.12)] rounded-full bg-neutral-900 text-neutral-200 border-white/10 border-1 border-solid flex justify-center items-center">
                   <Sparkles className="size-4" />
                 </div>
                 <div className="leading-none">
                   <div className="font-semibold text-sm leading-5 tracking-tight">Livry</div>
-                  <div className="uppercase text-[#a1a1a1] text-[10px] tracking-[5.6px]">Community Network</div>
+                  <div className="hidden sm:inline uppercase text-[#a1a1a1] text-[10px] tracking-[5.6px]">Community Network</div>
                 </div>
               </div>
-              <div className="hidden justify-center items-center gap-8">
+              <div className="hidden md:flex justify-center items-center gap-8">
                 <Link to="/" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Platform</Link>
                 <Link to="/request" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Modes</Link>
                 <Link to="/dashboard" className="font-semibold text-neutral-50 text-sm leading-5 hover:text-white no-underline">Network</Link>
                 <Link to="/tracking" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Story</Link>
                 <Link to="/bidding" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Cities</Link>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="hidden md:flex items-center gap-3">
                 <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
                   <div className="size-7 font-medium rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                   <div className="font-medium text-sm leading-5">Ari</div>
@@ -57,9 +57,9 @@ export default function ConfirmPay() {
               </div>
             </div>
           </div>
-          <div className="flex px-4 py-8 justify-center items-center flex-1">
+          <div className="flex px-3 md:px-4 py-4 md:py-8 justify-center items-center flex-1">
             <div className="max-w-[920px] w-full">
-              <div className="backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)] rounded-[28px] bg-neutral-900/90 border-white/10 border-1 border-solid p-6">
+              <div className="backdrop-blur-xl shadow-[0_24px_80px_rgba(0,0,0,0.45)] rounded-[28px] bg-neutral-900/90 border-white/10 border-1 border-solid p-4 md:p-6">
                 <div className="flex flex-col gap-8">
                   <div className="space-y-3 text-center">
                     <div className="inline-flex uppercase rounded-full bg-neutral-950/40 text-[#a1a1a1] text-[11px] tracking-[5.6px] border-white/10 border-1 border-solid px-4 py-2 self-center items-center gap-2">
@@ -67,19 +67,19 @@ export default function ConfirmPay() {
                       Confirm &amp; Pay
                     </div>
                     <div className="space-y-2">
-                      <h1 className="font-semibold text-3xl leading-9 tracking-tight">Confirm your payment</h1>
+                      <h1 className="font-semibold text-xl md:text-3xl leading-tight md:leading-9 tracking-tight">Confirm your payment</h1>
                       <p className="max-w-2xl text-[#a1a1a1] text-sm leading-6 mx-auto">
                         Review the accepted bid, top up your wallet if needed, and place the payment into escrow.
                       </p>
                     </div>
                   </div>
                   <div className="grid gap-6">
-                    <Card className="shadow-none rounded-3xl bg-neutral-950/40 border-white/10 border-0 border-solid p-6 gap-6">
+                    <Card className="shadow-none rounded-3xl bg-neutral-950/40 border-white/10 border-0 border-solid p-4 md:p-6 gap-4 md:gap-6">
                       <CardHeader className="p-0 gap-2">
                         <div className="flex justify-between items-center">
                           <div>
                             <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Order summary</div>
-                            <CardTitle className="text-2xl leading-8 mt-2">Pickup to drop-off locked</CardTitle>
+                            <CardTitle className="text-xl md:text-2xl leading-7 md:leading-8 mt-2">Pickup to drop-off locked</CardTitle>
                           </div>
                           <Badge className="rounded-full bg-emerald-500/10 text-emerald-300 border-emerald-500/30 border-1 border-solid px-3 py-1" variant="secondary">Accepted bid</Badge>
                         </div>
@@ -101,7 +101,7 @@ export default function ConfirmPay() {
                           <div className="rounded-xl bg-neutral-950/40 border-white/10 border-1 border-solid flex px-4 py-3 justify-between items-center">
                             <div>
                               <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Accepted bid price</div>
-                              <div className="font-semibold text-neutral-200 text-2xl leading-8 mt-1">$18.40</div>
+                              <div className="font-semibold text-neutral-200 text-xl md:text-2xl leading-7 md:leading-8 mt-1">$18.40</div>
                             </div>
                             <div className="text-right">
                               <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Status</div>
@@ -109,11 +109,11 @@ export default function ConfirmPay() {
                             </div>
                           </div>
                         </div>
-                        <div className="grid rounded-2xl bg-neutral-900/60 border-white/10 border-1 border-solid p-4 gap-4">
+                        <div className="grid rounded-2xl bg-neutral-900/60 border-white/10 border-1 border-solid p-3 md:p-4 gap-3 md:gap-4">
                           <div className="flex justify-between items-center">
                             <div>
                               <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Wallet balance</div>
-                              <div className="font-semibold text-amber-300 text-3xl leading-9 mt-1">$12.50 available</div>
+                              <div className="font-semibold text-amber-300 text-2xl md:text-3xl leading-8 md:leading-9 mt-1">$12.50 available</div>
                             </div>
                             <Badge className="rounded-full bg-amber-500/10 text-amber-200 border-amber-500/30 border-0 border-solid px-3 py-1" variant="outline">Insufficient</Badge>
                           </div>
@@ -136,7 +136,7 @@ export default function ConfirmPay() {
                               Top up wallet
                             </Button>
                           </div>
-                          <div className="grid rounded-2xl bg-neutral-950/40 border-white/10 border-1 border-solid p-4 gap-3">
+                          <div className="grid rounded-2xl bg-neutral-950/40 border-white/10 border-1 border-solid p-3 md:p-4 gap-3">
                             <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Top up amount</div>
                             <div className="flex flex-wrap gap-2">
                               <Button onClick={() => setTopUpAmount("10.00")} className="rounded-full bg-neutral-900 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2 cursor-pointer" variant="outline">$10</Button>
@@ -151,10 +151,10 @@ export default function ConfirmPay() {
                         </div>
                       </CardContent>
                     </Card>
-                    <Card className="shadow-none rounded-3xl bg-neutral-950/40 border-white/10 border-0 border-solid p-6 gap-6">
+                    <Card className="shadow-none rounded-3xl bg-neutral-950/40 border-white/10 border-0 border-solid p-4 md:p-6 gap-4 md:gap-6">
                       <CardHeader className="p-0 gap-2">
                         <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Escrow &amp; confirmation</div>
-                        <CardTitle className="text-2xl leading-8">Funds available</CardTitle>
+                        <CardTitle className="text-xl md:text-2xl leading-7 md:leading-8">Funds available</CardTitle>
                         <CardDescription className="text-[#a1a1a1] text-sm leading-5">
                           Once topped up, your payment is secured until delivery completion.
                         </CardDescription>
