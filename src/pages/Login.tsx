@@ -1,0 +1,112 @@
+import { Apple, Lock, LogIn, Mail, Send, Sparkles, SquareStack } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { FallbackComponent } from "@/CustomComponents";
+
+export default function Login() {
+  return (
+    <div className="bg-neutral-950 text-neutral-50 w-full min-h-screen overflow-visible">
+      <div className="relative min-h-screen bg-neutral-950 text-neutral-50">
+        <div className="pointer-events-none bg-cyan-400/12 absolute inset-0" />
+        <div className="pointer-events-none opacity-20 bg-white/5 absolute inset-0" />
+        <div className="pointer-events-none bg-black/20 absolute inset-0" />
+        <div className="opacity-35 absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=80"
+            alt="Blurred futuristic city street backdrop"
+            className="object-cover blur-[10px] scale-110 w-full h-full"
+          />
+        </div>
+        <header className="relative z-10 px-8 pt-6">
+          <div className="max-w-[1840px] backdrop-blur-xl shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_20px_80px_rgba(0,0,0,0.45)] rounded-full bg-neutral-900/70 border-white/70 border-1 border-solid flex mx-auto px-5 justify-between items-center h-14">
+            <div className="flex items-center gap-3">
+              <div className="size-8 shadow-[0_0_24px_rgba(255,255,255,0.12)] rounded-lg bg-neutral-200 text-neutral-900 border-white/10 border-1 border-solid flex justify-center items-center">
+                <Sparkles className="size-4" />
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="font-semibold text-neutral-50 text-sm leading-5 tracking-tight">Livry</span>
+                <span className="uppercase text-[#a1a1a1] text-[10px] tracking-[7.2px]">Community Network</span>
+              </div>
+            </div>
+            <nav className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-8">
+              <span className="font-semibold text-neutral-50">Platform</span>
+              <span className="transition-colors">Modes</span>
+              <span className="transition-colors">Network</span>
+              <span className="transition-colors">Story</span>
+              <span className="transition-colors">Cities</span>
+            </nav>
+            <div className="flex items-center gap-4">
+              <span className="transition-colors text-[#a1a1a1] text-sm leading-5">Log in</span>
+              <Button className="font-semibold shadow-[0_0_28px_rgba(255,255,255,0.14)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 h-9">
+                <Send className="size-4 mr-2" />
+                Start delivering
+              </Button>
+            </div>
+          </div>
+        </header>
+        <main className="relative z-10 min-h-[calc(100vh-5rem)] flex px-8 py-10 justify-center items-center">
+          <div className="max-w-[620px] backdrop-blur-2xl shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_30px_120px_rgba(0,0,0,0.55)] rounded-3xl bg-neutral-900/70 border-white/10 border-1 border-solid p-8 w-full">
+            <div className="flex mb-8 justify-center items-center">
+              <div className="size-14 shadow-[0_0_40px_rgba(34,211,238,0.12)] rounded-2xl bg-neutral-950/60 border-white/10 border-1 border-solid flex justify-center items-center">
+                <SquareStack className="size-7 text-neutral-200" />
+              </div>
+            </div>
+            <div className="space-y-3 text-center">
+              <p className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[8px]">Secure access</p>
+              <h1 className="font-semibold text-neutral-50 text-4xl leading-10 tracking-tight">Welcome back to the network</h1>
+              <p className="max-w-[460px] text-[#a1a1a1] text-sm leading-6 mx-auto">
+                Sign in to manage deliveries, track routes, and stay connected to your community-powered dispatch network.
+              </p>
+            </div>
+            <div className="space-y-4 mt-8">
+              <div className="space-y-2">
+                <label className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Email</label>
+                <div className="shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] rounded-2xl bg-neutral-950/40 border-white/10 border-1 border-solid flex px-4 items-center h-14">
+                  <Mail className="size-4 text-[#a1a1a1] mr-3" />
+                  <input className="bg-transparent outline-none text-neutral-50 text-sm leading-5 w-full h-full" placeholder="name@company.com" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Password</label>
+                <div className="shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] rounded-2xl bg-neutral-950/40 border-white/10 border-1 border-solid flex px-4 items-center h-14">
+                  <Lock className="size-4 text-[#a1a1a1] mr-3" />
+                  <input className="bg-transparent outline-none text-neutral-50 text-sm leading-5 w-full h-full" placeholder="Enter your password" />
+                  <button className="transition-colors font-medium text-[#a1a1a1] text-xs leading-4 ml-3">Show</button>
+                </div>
+              </div>
+              <div className="flex pt-1 justify-between items-center">
+                <label className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-2">
+                  <input type="checkbox" className="size-4 bg-transparent accent-primary rounded-sm border-white/20 border-0 border-solid" />
+                  Remember me
+                </label>
+                <span className="transition-colors font-medium text-neutral-200 text-sm leading-5">Forgot password?</span>
+              </div>
+              <Button className="font-semibold shadow-[0_0_36px_rgba(255,255,255,0.16)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 mt-2 w-full h-14">
+                <LogIn className="size-4 mr-2" />
+                Log in
+              </Button>
+              <div className="flex py-2 items-center gap-4">
+                <div className="bg-white/10 flex-1 h-px" />
+                <span className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[6.4px]">or continue with</span>
+                <div className="bg-white/10 flex-1 h-px" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <Button variant="outline" className="rounded-2xl bg-neutral-950/30 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid h-12">
+                  <FallbackComponent className="size-4 mr-2" />
+                  Google
+                </Button>
+                <Button variant="outline" className="rounded-2xl bg-neutral-950/30 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid h-12">
+                  <Apple className="size-4 mr-2" />
+                  Apple
+                </Button>
+              </div>
+            </div>
+            <div className="text-center text-[#a1a1a1] text-sm leading-5 mt-8">
+              New to Livry?
+              <span className="transition-colors font-semibold text-neutral-200">Join the network</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
