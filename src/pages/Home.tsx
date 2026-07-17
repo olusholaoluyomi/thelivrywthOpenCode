@@ -17,6 +17,7 @@ import {
   Users,
   Zap,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -52,17 +53,21 @@ export default function Home() {
             the things people need.
           </p>
           <div className="flex items-center gap-4">
-            <Button className="transition-all duration-700 rounded-full bg-neutral-200 text-neutral-900 text-base leading-6 px-8 py-4 gap-2">
-              <Play className="size-4" />
-              Watch the story
-            </Button>
-            <Button
-              variant="outline"
-              className="backdrop-blur-md transition-all duration-700 rounded-full bg-neutral-900/30 text-base leading-6 border-white/10 border-0 border-solid px-8 py-4 gap-2"
-            >
-              Join the network
-              <ArrowRight className="size-4" />
-            </Button>
+            <Link to="/tracking" className="no-underline">
+              <Button className="transition-all duration-700 rounded-full bg-neutral-200 text-neutral-900 text-base leading-6 px-8 py-4 gap-2">
+                <Play className="size-4" />
+                Watch the story
+              </Button>
+            </Link>
+            <Link to="/signup" className="no-underline">
+              <Button
+                variant="outline"
+                className="backdrop-blur-md transition-all duration-700 rounded-full bg-neutral-900/30 text-base leading-6 border-white/10 border-0 border-solid px-8 py-4 gap-2"
+              >
+                Join the network
+                <ArrowRight className="size-4" />
+              </Button>
+            </Link>
           </div>
         </div>
         <div className="z-20 absolute left-12 bottom-40 w-72">
@@ -237,10 +242,12 @@ export default function Home() {
                 <p className="text-[#a1a1a1] text-sm leading-5 mt-1">Cities live</p>
               </div>
             </div>
-            <Button className="transition-all duration-700 rounded-full bg-neutral-200 text-neutral-900 mt-10 px-8 py-4 gap-2">
-              Explore the map
-              <ArrowUpRight className="size-4" />
-            </Button>
+            <Link to="/tracking" className="no-underline">
+              <Button className="transition-all duration-700 rounded-full bg-neutral-200 text-neutral-900 mt-10 px-8 py-4 gap-2">
+                Explore the map
+                <ArrowUpRight className="size-4" />
+              </Button>
+            </Link>
           </div>
           <Card className="relative rounded-3xl bg-neutral-900 border-white/10 border-0 border-solid p-0 gap-0 h-135 overflow-hidden">
             <img src="https://screens-image-components-public.s3.eu-north-1.amazonaws.com/city-navigation-map.png" alt="Live dispatch map" className="object-cover opacity-40 absolute inset-0 w-full h-full" />
@@ -340,16 +347,20 @@ export default function Home() {
             Deliver on your terms — with anything you've got.
           </p>
           <div className="flex mt-12 justify-center items-center gap-4">
-            <Button className="transition-all duration-700 rounded-full bg-neutral-200 text-neutral-900 text-base leading-6 px-10 py-4 gap-2">
-              <Zap className="size-4" />
-              Become a courier
-            </Button>
-            <Button
-              variant="outline"
-              className="backdrop-blur-md transition-all duration-700 rounded-full bg-neutral-900/30 text-base leading-6 border-white/10 border-0 border-solid px-10 py-4"
-            >
-              Request a delivery
-            </Button>
+            <Link to="/signup" className="no-underline">
+              <Button className="transition-all duration-700 rounded-full bg-neutral-200 text-neutral-900 text-base leading-6 px-10 py-4 gap-2">
+                <Zap className="size-4" />
+                Become a courier
+              </Button>
+            </Link>
+            <Link to="/request" className="no-underline">
+              <Button
+                variant="outline"
+                className="backdrop-blur-md transition-all duration-700 rounded-full bg-neutral-900/30 text-base leading-6 border-white/10 border-0 border-solid px-10 py-4"
+              >
+                Request a delivery
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -362,11 +373,11 @@ export default function Home() {
             <span className="font-semibold text-lg leading-7">Livry</span>
           </div>
           <div className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-8">
-            <span className="transition-colors duration-500">Platform</span>
-            <span className="transition-colors duration-500">Couriers</span>
-            <span className="transition-colors duration-500">Cities</span>
-            <span className="transition-colors duration-500">Careers</span>
-            <span className="transition-colors duration-500">Contact</span>
+            <Link to="/request" className="transition-colors duration-500 hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Platform</Link>
+            <Link to="/dashboard" className="transition-colors duration-500 hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Couriers</Link>
+            <Link to="/tracking" className="transition-colors duration-500 hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Cities</Link>
+            <Link to="/signup" className="transition-colors duration-500 hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Careers</Link>
+            <Link to="/login" className="transition-colors duration-500 hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Contact</Link>
           </div>
           <p className="text-[#a1a1a1] text-xs leading-4">© 2026 Livry Network · Anything, delivered.</p>
         </div>

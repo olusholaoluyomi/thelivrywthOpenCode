@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Bike, HelpCircle, MessageSquare, Phone, Sparkles } from "lucide-react";
 
 export default function LiveTracking() {
@@ -16,11 +17,11 @@ export default function LiveTracking() {
             </div>
           </div>
           <nav className="left-1/2 -translate-x-1/2 text-[#a1a1a1] text-sm leading-5 flex absolute items-center gap-8">
-            <span className="transition-colors">Platform</span>
-            <span className="transition-colors">Modes</span>
-            <span className="transition-colors">Network</span>
+            <Link to="/" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Platform</Link>
+            <Link to="/request" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Modes</Link>
+            <Link to="/dashboard" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Network</Link>
             <span className="font-semibold text-neutral-50">Story</span>
-            <span className="transition-colors">Cities</span>
+            <Link to="/bidding" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Cities</Link>
           </nav>
           <div className="flex items-center gap-3">
             <div className="backdrop-blur-xl rounded-full bg-white/5 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
@@ -29,7 +30,7 @@ export default function LiveTracking() {
               </div>
               <span className="font-medium text-neutral-50 text-xs leading-4">Maya</span>
             </div>
-            <button className="size-10 backdrop-blur-xl transition-colors rounded-full bg-white/5 text-neutral-50 border-white/10 border-1 border-solid flex justify-center items-center">
+            <button onClick={() => alert("Help center coming soon")} className="size-10 backdrop-blur-xl transition-colors rounded-full bg-white/5 text-neutral-50 border-white/10 border-1 border-solid flex justify-center items-center cursor-pointer hover:bg-white/10">
               <HelpCircle className="size-4" />
             </button>
           </div>
@@ -112,13 +113,13 @@ export default function LiveTracking() {
                   </div>
                 </div>
                 <div className="flex mt-4 gap-3">
-                  <button className="backdrop-blur-xl transition-colors font-medium rounded-full bg-white/5 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 py-3 flex-1">
+                  <button onClick={() => alert("Messaging feature coming soon")} className="backdrop-blur-xl transition-colors font-medium rounded-full bg-white/5 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 py-3 flex-1 cursor-pointer hover:bg-white/10">
                     <span className="inline-flex items-center gap-2">
                       <MessageSquare className="size-4 text-neutral-200" />
                       Message courier
                     </span>
                   </button>
-                  <button className="backdrop-blur-xl transition-colors font-medium rounded-full bg-white/5 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 py-3 flex-1">
+                  <button onClick={() => alert("Calling feature coming soon")} className="backdrop-blur-xl transition-colors font-medium rounded-full bg-white/5 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 py-3 flex-1 cursor-pointer hover:bg-white/10">
                     <span className="inline-flex items-center gap-2">
                       <Phone className="size-4 text-neutral-200" />
                       Call courier

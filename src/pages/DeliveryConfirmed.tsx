@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Bike,
   CheckCircle2,
@@ -32,21 +33,23 @@ export default function DeliveryConfirmed() {
               </div>
             </div>
             <nav className="hidden items-center gap-8">
-              <span className="text-[#a1a1a1] text-sm leading-5">Platform</span>
-              <span className="font-semibold text-neutral-50 text-sm leading-5">Modes</span>
-              <span className="text-[#a1a1a1] text-sm leading-5">Network</span>
-              <span className="text-[#a1a1a1] text-sm leading-5">Story</span>
-              <span className="text-[#a1a1a1] text-sm leading-5">Cities</span>
+              <Link to="/" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Platform</Link>
+              <Link to="/request" className="font-semibold text-neutral-50 text-sm leading-5 hover:text-white no-underline">Modes</Link>
+              <Link to="/dashboard" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Network</Link>
+              <Link to="/tracking" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Story</Link>
+              <Link to="/bidding" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Cities</Link>
             </nav>
             <div className="flex items-center gap-3">
               <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
                 <div className="size-7 font-semibold rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                 <span className="text-[#a1a1a1] text-sm leading-5">Ari</span>
               </div>
+              <Link to="/dashboard" className="no-underline">
               <Button className="font-semibold shadow-[0_0_24px_rgba(34,211,238,0.18)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 py-2">
                 <Send className="size-4 mr-2" />
                 My deliveries
               </Button>
+            </Link>
             </div>
           </div>
         </header>
@@ -128,19 +131,23 @@ export default function DeliveryConfirmed() {
                         <Badge className="rounded-full bg-cyan-500/15 text-cyan-300 px-3 py-1">Live tracking ready</Badge>
                       </div>
                       <div className="grid gap-3">
+                        <Link to="/tracking" className="no-underline">
                         <Button className="font-semibold shadow-[0_0_28px_rgba(34,211,238,0.22)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 h-14">
                           <MapPinned className="size-5 mr-2" />
                           Track delivery
                         </Button>
+                      </Link>
                         <div className="grid grid-cols-2 gap-3">
-                          <Button className="rounded-2xl bg-neutral-900/70 text-neutral-50 border-white/10 border-0 border-solid h-12" variant="outline">
+                          <Button onClick={() => alert("Messaging feature coming soon")} className="rounded-2xl bg-neutral-900/70 text-neutral-50 border-white/10 border-0 border-solid h-12 cursor-pointer" variant="outline">
                             <MessageCircle className="size-4 mr-2" />
                             Message courier
                           </Button>
-                          <Button className="rounded-2xl bg-neutral-900/70 text-neutral-50 border-white/10 border-0 border-solid h-12" variant="outline">
+                          <Link to="/dashboard" className="no-underline">
+                          <Button className="rounded-2xl bg-neutral-900/70 text-neutral-50 border-white/10 border-0 border-solid h-12">
                             <ReceiptText className="size-4 mr-2" />
                             View my deliveries
                           </Button>
+                        </Link>
                         </div>
                       </div>
                       <div className="rounded-2xl bg-neutral-900/70 border-white/10 border-1 border-solid p-4">

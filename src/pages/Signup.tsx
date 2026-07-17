@@ -1,10 +1,14 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { Apple, MapPinned, Send, Sparkles, Waves } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { FallbackComponent } from "@/CustomComponents";
 
 export default function Signup() {
+  const navigate = useNavigate();
+  const [accountType, setAccountType] = useState<"deliver" | "request">("deliver");
+
   return (
     <div className="bg-neutral-950 text-neutral-50 w-full min-h-screen overflow-visible">
       <div className="relative min-h-screen bg-neutral-950 text-neutral-50">
@@ -29,11 +33,11 @@ export default function Signup() {
             <span>Cities</span>
           </nav>
           <div className="flex items-center gap-6">
-            <span className="text-[#a1a1a1] text-sm leading-5">Log in</span>
-            <Button className="shadow-[0_0_30px_rgba(255,255,255,0.12)] rounded-full bg-neutral-200 text-neutral-900 px-5 py-2">
+            <Link to="/login" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Log in</Link>
+<Link to="/dashboard" className="no-underline"><Button className="shadow-[0_0_30px_rgba(255,255,255,0.12)] rounded-full bg-neutral-200 text-neutral-900 px-5 py-2">
               <Send className="size-4 mr-2" />
               Start delivering
-            </Button>
+            </Button></Link>
           </div>
         </header>
         <main className="relative z-10">
@@ -63,8 +67,8 @@ export default function Signup() {
                   <div className="uppercase rounded-full bg-neutral-950/60 text-[#a1a1a1] text-[11px] tracking-[4.8px] border-white/70 border-1 border-solid px-3 py-1">Secure sign up</div>
                 </div>
                 <div className="grid grid-cols-2 rounded-full bg-neutral-950/50 border-white/70 border-1 border-solid mt-8 p-1">
-                  <button className="font-medium shadow-[0_0_24px_rgba(255,255,255,0.12)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 py-3">I want to deliver</button>
-                  <button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 py-3">I need a delivery</button>
+<button type="button" onClick={() => setAccountType("deliver")} className={`font-medium rounded-full text-sm leading-5 px-4 py-3 ${accountType === "deliver" ? "shadow-[0_0_24px_rgba(255,255,255,0.12)] bg-neutral-200 text-neutral-900" : "text-[#a1a1a1]"}`}>I want to deliver</button>
+                  <button type="button" onClick={() => setAccountType("request")} className={`rounded-full text-sm leading-5 px-4 py-3 ${accountType === "request" ? "shadow-[0_0_24px_rgba(255,255,255,0.12)] bg-neutral-200 text-neutral-900" : "text-[#a1a1a1]"}`}>I need a delivery</button>
                 </div>
                 <div className="grid mt-8 gap-4">
                   <div className="grid gap-2">
@@ -93,25 +97,25 @@ export default function Signup() {
                     <span className="decoration-primary/70 underline-offset-4 underline text-neutral-50">Community Guidelines</span>.
                   </p>
                 </div>
-                <Button className="shadow-[0_0_30px_rgba(255,255,255,0.14)] rounded-full bg-neutral-200 text-neutral-900 mt-6 w-full h-12">Create account</Button>
+                <Button onClick={() => navigate(accountType === "deliver" ? "/dashboard" : "/request")} className="shadow-[0_0_30px_rgba(255,255,255,0.14)] rounded-full bg-neutral-200 text-neutral-900 mt-6 w-full h-12 cursor-pointer">Create account</Button>
                 <div className="flex mt-8 items-center gap-4">
                   <div className="bg-white/70 flex-1 h-px" />
                   <span className="uppercase text-[#a1a1a1] text-[11px] tracking-[5.6px]">Or continue with</span>
                   <div className="bg-white/70 flex-1 h-px" />
                 </div>
                 <div className="grid grid-cols-2 mt-6 gap-4">
-                  <Button variant="outline" className="rounded-2xl bg-neutral-950/50 text-neutral-50 border-white/70 border-0 border-solid h-12">
-                    <FallbackComponent className="size-4 mr-2" />
+                  <Button variant="outline" onClick={() => alert("Google sign-in coming soon")} className="rounded-2xl bg-neutral-950/50 text-neutral-50 border-white/70 border-0 border-solid h-12 cursor-pointer">
+                    <span className="size-4 mr-2 inline-flex items-center justify-center font-bold text-sm">G</span>
                     Google
                   </Button>
-                  <Button variant="outline" className="rounded-2xl bg-neutral-950/50 text-neutral-50 border-white/70 border-0 border-solid h-12">
+                  <Button variant="outline" onClick={() => alert("Apple sign-in coming soon")} className="rounded-2xl bg-neutral-950/50 text-neutral-50 border-white/70 border-0 border-solid h-12 cursor-pointer">
                     <Apple className="size-4 mr-2" />
                     Apple
                   </Button>
                 </div>
                 <p className="text-[#a1a1a1] text-sm leading-5 mt-8">
                   Already part of the network?
-                  <span className="decoration-primary/70 underline-offset-4 underline text-neutral-200">Log in</span>
+                  <Link to="/login" className="decoration-primary/70 underline-offset-4 underline text-neutral-200 hover:text-white no-underline">Log in</Link>
                 </p>
               </div>
               <div className="relative backdrop-blur-2xl rounded-3xl bg-neutral-900/60 border-white/70 border-1 border-solid p-8 overflow-hidden">

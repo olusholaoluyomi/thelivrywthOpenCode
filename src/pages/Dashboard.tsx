@@ -1,8 +1,11 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Activity,
   Bike,
   CarFront,
   Clock3,
+  Footprints,
   ListFilter,
   MapPinned,
   Navigation2,
@@ -18,9 +21,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { FallbackComponent } from "@/CustomComponents";
 
 export default function Dashboard() {
+  const navigate = useNavigate();
+  const [isOnline, setIsOnline] = useState(false);
+
   return (
     <div className="bg-neutral-950 text-neutral-50 w-full overflow-visible">
       <div className="relative min-h-screen bg-neutral-950 text-neutral-50">
@@ -38,11 +43,11 @@ export default function Dashboard() {
               </div>
             </div>
             <nav className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-8">
-              <span className="transition-colors">Platform</span>
-              <span className="transition-colors">Modes</span>
+              <Link to="/" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Platform</Link>
+              <Link to="/request" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Modes</Link>
               <span className="font-semibold text-neutral-50 border-cyan-400 border-t-0 border-r-0 border-b-1 border-l-0 border-solid pb-1">Network</span>
-              <span className="transition-colors">Story</span>
-              <span className="transition-colors">Cities</span>
+              <Link to="/tracking" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Story</Link>
+              <Link to="/bidding" className="transition-colors hover:text-neutral-50 no-underline text-[#a1a1a1] text-sm leading-5">Cities</Link>
             </nav>
             <div className="flex items-center gap-3">
               <div className="backdrop-blur-xl rounded-full bg-neutral-900/80 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-3">
@@ -54,9 +59,9 @@ export default function Dashboard() {
                   <span className="uppercase text-[#a1a1a1] text-[10px] tracking-[4.48px]">Courier</span>
                 </div>
               </div>
-              <Button className="shadow-[0_0_28px_rgba(255,255,255,0.08)] rounded-full bg-neutral-200 text-neutral-900 px-5">
+              <Button onClick={() => setIsOnline(!isOnline)} className={`shadow-[0_0_28px_rgba(255,255,255,0.08)] rounded-full px-5 cursor-pointer ${isOnline ? "bg-emerald-500 text-neutral-900" : "bg-neutral-200 text-neutral-900"}`}>
                 <Radio className="size-4 mr-2" />
-                Go online
+                {isOnline ? "Go offline" : "Go online"}
               </Button>
             </div>
           </div>
@@ -141,8 +146,8 @@ export default function Dashboard() {
                         ETA 11 min · optimized for bike or moped
                       </div>
                       <div className="flex pt-1 gap-3">
-                        <Button className="rounded-full bg-neutral-200 text-neutral-900 flex-1">Accept</Button>
-                        <Button variant="outline" className="rounded-full bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-1">Decline</Button>
+                        <Button onClick={() => navigate("/tracking")} className="rounded-full bg-neutral-200 text-neutral-900 flex-1 cursor-pointer">Accept</Button>
+                        <Button onClick={() => alert("Job declined")} variant="outline" className="rounded-full bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-1 cursor-pointer">Decline</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -226,7 +231,7 @@ export default function Dashboard() {
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-3">
                       <div className="size-10 rounded-xl bg-emerald-400/10 text-emerald-300 border-emerald-400/20 border-1 border-solid flex justify-center items-center">
-                        <FallbackComponent className="size-5" />
+                        <Bike className="size-5" />
                       </div>
                       <div>
                         <div className="font-medium">Zero-emission city hop</div>
@@ -290,7 +295,7 @@ export default function Dashboard() {
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-3">
                       <div className="size-10 rounded-xl bg-cyan-400/10 text-cyan-300 border-cyan-400/20 border-1 border-solid flex justify-center items-center">
-                        <FallbackComponent className="size-5" />
+                        <Footprints className="size-5" />
                       </div>
                       <div>
                         <div className="font-medium">Last-100m handoff</div>

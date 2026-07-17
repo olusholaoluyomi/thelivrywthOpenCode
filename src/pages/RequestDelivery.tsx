@@ -1,7 +1,10 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Bike,
   CarFront,
   CheckCircle2,
+  Footprints,
   MapPinned,
   Navigation,
   Route,
@@ -17,9 +20,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { FallbackComponent } from "@/CustomComponents";
+
 
 export default function RequestDelivery() {
+  const navigate = useNavigate();
+  const [vehicle, setVehicle] = useState<string | null>(null);
+
   return (
     <div className="bg-neutral-950 text-neutral-50 w-full overflow-visible">
       <div className="relative min-h-screen bg-neutral-950 text-neutral-50 overflow-hidden">
@@ -48,10 +54,12 @@ export default function RequestDelivery() {
                 <div className="size-7 font-semibold rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                 <span className="text-[#a1a1a1] text-sm leading-5">Ari</span>
               </div>
-              <Button className="font-semibold shadow-[0_0_24px_rgba(34,211,238,0.22)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 py-2">
-                <Send className="size-4 mr-2" />
-                My deliveries
-              </Button>
+              <Link to="/dashboard" className="no-underline">
+                <Button className="font-semibold shadow-[0_0_24px_rgba(34,211,238,0.22)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 py-2">
+                  <Send className="size-4 mr-2" />
+                  My deliveries
+                </Button>
+              </Link>
             </div>
           </div>
         </header>
@@ -83,28 +91,28 @@ export default function RequestDelivery() {
                   <div className="grid gap-3">
                     <Label className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Package size / type</Label>
                     <div className="grid grid-cols-3 gap-3">
-                      <Button variant="outline" className="rounded-2xl bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20">
+                      <Button variant="outline" onClick={() => setVehicle("car")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "car" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <CarFront className="size-5 text-cyan-400" />
                         <span className="text-xs leading-4">Car</span>
                       </Button>
-                      <Button variant="outline" className="rounded-2xl bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20">
+                      <Button variant="outline" onClick={() => setVehicle("bike")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "bike" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Bike className="size-5 text-emerald-400" />
                         <span className="text-xs leading-4">Bike</span>
                       </Button>
-                      <Button variant="outline" className="rounded-2xl bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20">
+                      <Button variant="outline" onClick={() => setVehicle("moped")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "moped" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Scooter className="size-5 text-amber-400" />
                         <span className="text-xs leading-4">Moped</span>
                       </Button>
-                      <Button variant="outline" className="rounded-2xl bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20">
+                      <Button variant="outline" onClick={() => setVehicle("tricycle")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "tricycle" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Truck className="size-5 text-fuchsia-400" />
                         <span className="text-xs leading-4">Tricycle</span>
                       </Button>
-                      <Button variant="outline" className="rounded-2xl bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20">
+                      <Button variant="outline" onClick={() => setVehicle("truck")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "truck" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
                         <Truck className="size-5 text-blue-400" />
                         <span className="text-xs leading-4">Truck</span>
                       </Button>
-                      <Button variant="outline" className="rounded-2xl bg-neutral-950/40 text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20">
-                        <FallbackComponent className="size-5 text-teal-400" />
+                      <Button variant="outline" onClick={() => setVehicle("walker")} className={`cursor-pointer rounded-2xl text-neutral-50 border-white/10 border-0 border-solid flex-col gap-2 h-20 ${vehicle === "walker" ? "bg-neutral-200 text-neutral-900" : "bg-neutral-950/40"}`}>
+                        <Footprints className="size-5 text-teal-400" />
                         <span className="text-xs leading-4">Walker</span>
                       </Button>
                     </div>
@@ -210,7 +218,7 @@ export default function RequestDelivery() {
                         <span className="font-semibold text-cyan-300">Optimized</span>
                       </div>
                     </div>
-                    <Button className="font-semibold shadow-[0_0_28px_rgba(34,211,238,0.28)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 h-14">
+                    <Button onClick={() => navigate("/confirmed")} className="font-semibold shadow-[0_0_28px_rgba(34,211,238,0.28)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 h-14 cursor-pointer">
                       <CheckCircle2 className="size-5 mr-2" />
                       Confirm delivery
                     </Button>

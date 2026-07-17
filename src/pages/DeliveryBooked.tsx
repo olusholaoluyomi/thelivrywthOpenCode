@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   BellRing,
   Check,
@@ -31,21 +32,23 @@ export default function DeliveryBooked() {
                 </div>
               </div>
               <div className="hidden justify-center items-center gap-8">
-                <div className="text-[#a1a1a1] text-sm leading-5">Platform</div>
-                <div className="text-[#a1a1a1] text-sm leading-5">Modes</div>
-                <div className="font-semibold text-neutral-50 text-sm leading-5">Network</div>
-                <div className="text-[#a1a1a1] text-sm leading-5">Story</div>
-                <div className="text-[#a1a1a1] text-sm leading-5">Cities</div>
+                <Link to="/" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Platform</Link>
+                <Link to="/request" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Modes</Link>
+                <Link to="/dashboard" className="font-semibold text-neutral-50 text-sm leading-5 hover:text-white no-underline">Network</Link>
+                <Link to="/tracking" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Story</Link>
+                <Link to="/bidding" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Cities</Link>
               </div>
               <div className="flex items-center gap-3">
                 <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
                   <div className="size-7 font-medium rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                   <div className="font-medium text-sm leading-5">Ari</div>
                 </div>
-                <button className="inline-flex shadow-sm font-medium rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 py-2 justify-center items-center gap-2">
-                  <Send className="size-4" />
-                  My deliveries
-                </button>
+                <Link to="/dashboard" className="no-underline">
+                  <button className="inline-flex shadow-sm font-medium rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 py-2 justify-center items-center gap-2 cursor-pointer">
+                    <Send className="size-4" />
+                    My deliveries
+                  </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -166,19 +169,23 @@ export default function DeliveryBooked() {
                       </div>
                     </div>
                     <div className="flex pt-1 flex-col gap-3">
-                      <button className="inline-flex font-semibold shadow-[0_0_0_1px_rgba(34,211,238,0.15),0_0_30px_rgba(34,211,238,0.18)] rounded-2xl bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 justify-center items-center gap-2 h-12">
-                        <BellRing className="size-4" />
-                        Track delivery
-                      </button>
+                      <Link to="/tracking" className="no-underline">
+                        <button className="inline-flex font-semibold shadow-[0_0_0_1px_rgba(34,211,238,0.15),0_0_30px_rgba(34,211,238,0.18)] rounded-2xl bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 justify-center items-center gap-2 h-12 cursor-pointer">
+                          <BellRing className="size-4" />
+                          Track delivery
+                        </button>
+                      </Link>
                       <div className="grid gap-2">
-                        <button className="inline-flex font-medium rounded-2xl bg-neutral-950/40 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 justify-center items-center gap-2 h-11">
+                        <button onClick={() => alert("Messaging feature coming soon")} className="inline-flex font-medium rounded-2xl bg-neutral-950/40 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 justify-center items-center gap-2 h-11 cursor-pointer">
                           <MessageCircle className="size-4" />
                           Message courier
                         </button>
-                        <button className="inline-flex font-medium rounded-2xl bg-neutral-950/40 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 justify-center items-center gap-2 h-11">
-                          <ListOrdered className="size-4" />
-                          View my deliveries
-                        </button>
+                        <Link to="/dashboard" className="no-underline">
+                          <button className="inline-flex font-medium rounded-2xl bg-neutral-950/40 text-neutral-50 text-sm leading-5 border-white/10 border-1 border-solid px-4 justify-center items-center gap-2 h-11 cursor-pointer">
+                            <ListOrdered className="size-4" />
+                            View my deliveries
+                          </button>
+                        </Link>
                       </div>
                     </div>
                   </div>

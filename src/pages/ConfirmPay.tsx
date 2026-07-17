@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
   BellRing,
@@ -17,6 +19,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 
 export default function ConfirmPay() {
+  const navigate = useNavigate();
+  const [topUpAmount, setTopUpAmount] = useState("25.00");
   return (
     <div className="bg-neutral-950 text-neutral-50 w-full overflow-visible">
       <div className="min-h-screen bg-cyan-400/12 text-neutral-50 w-full">
@@ -44,10 +48,12 @@ export default function ConfirmPay() {
                   <div className="size-7 font-medium rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                   <div className="font-medium text-sm leading-5">Ari</div>
                 </div>
-                <Button className="font-medium rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 py-2">
-                  <Send className="size-4 mr-2" />
-                  My deliveries
-                </Button>
+                <Link to="/dashboard" className="no-underline">
+                  <Button className="font-medium rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 py-2 cursor-pointer">
+                    <Send className="size-4 mr-2" />
+                    My deliveries
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -121,11 +127,11 @@ export default function ConfirmPay() {
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-2">
-                            <Button className="font-medium rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 py-2">
+                            <Button onClick={() => alert("Funds added!")} className="font-medium rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 py-2 cursor-pointer">
                               <Plus className="size-4 mr-2" />
                               Add funds
                             </Button>
-                            <Button className="font-medium rounded-full bg-neutral-950/40 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2" variant="outline">
+                            <Button onClick={() => alert("Opening wallet top-up...")} className="font-medium rounded-full bg-neutral-950/40 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2 cursor-pointer" variant="outline">
                               <Wallet className="size-4 mr-2" />
                               Top up wallet
                             </Button>
@@ -133,13 +139,13 @@ export default function ConfirmPay() {
                           <div className="grid rounded-2xl bg-neutral-950/40 border-white/10 border-1 border-solid p-4 gap-3">
                             <div className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[4.8px]">Top up amount</div>
                             <div className="flex flex-wrap gap-2">
-                              <Button className="rounded-full bg-neutral-900 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2" variant="outline">$10</Button>
-                              <Button className="rounded-full bg-neutral-900 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2" variant="outline">$25</Button>
-                              <Button className="rounded-full bg-neutral-900 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2" variant="outline">$50</Button>
+                              <Button onClick={() => setTopUpAmount("10.00")} className="rounded-full bg-neutral-900 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2 cursor-pointer" variant="outline">$10</Button>
+                              <Button onClick={() => setTopUpAmount("25.00")} className="rounded-full bg-neutral-900 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2 cursor-pointer" variant="outline">$25</Button>
+                              <Button onClick={() => setTopUpAmount("50.00")} className="rounded-full bg-neutral-900 text-sm leading-5 border-white/10 border-0 border-solid px-4 py-2 cursor-pointer" variant="outline">$50</Button>
                             </div>
                             <div className="grid gap-2">
-                              <Input className="rounded-2xl bg-neutral-900 text-neutral-50 text-base leading-6 border-white/10 border-0 border-solid px-4 h-12" defaultValue="$25.00" />
-                              <Button className="font-medium rounded-2xl bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 h-12">Confirm top up</Button>
+                              <Input className="rounded-2xl bg-neutral-900 text-neutral-50 text-base leading-6 border-white/10 border-0 border-solid px-4 h-12" value={`$${topUpAmount}`} onChange={(e) => setTopUpAmount(e.target.value.replace("$", ""))} />
+                              <Button onClick={() => alert(`Added $${topUpAmount} to wallet!`)} className="font-medium rounded-2xl bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 h-12 cursor-pointer">Confirm top up</Button>
                             </div>
                           </div>
                         </div>
@@ -192,7 +198,7 @@ export default function ConfirmPay() {
                         </div>
                       </CardContent>
                       <CardFooter className="p-0 gap-3">
-                        <Button className="font-semibold shadow-[0_0_0_1px_rgba(34,211,238,0.15),0_0_30px_rgba(34,211,238,0.18)] rounded-2xl bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 w-full h-12">
+                        <Button onClick={() => navigate("/booked")} className="font-semibold shadow-[0_0_0_1px_rgba(34,211,238,0.15),0_0_30px_rgba(34,211,238,0.18)] rounded-2xl bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 w-full h-12 cursor-pointer">
                           <BellRing className="size-4 mr-2" />
                           Confirm payment &amp; notify courier
                         </Button>

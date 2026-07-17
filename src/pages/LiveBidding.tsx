@@ -1,6 +1,10 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import {
+  Bike,
   CarFront,
   Clock3,
+  Footprints,
   Package,
   Scooter,
   Send,
@@ -9,9 +13,11 @@ import {
   Truck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FallbackComponent } from "@/CustomComponents";
 
 export default function LiveBidding() {
+  const navigate = useNavigate();
+  const [vehicle, setVehicle] = useState<string | null>(null);
+
   return (
     <div className="bg-neutral-950 text-neutral-50 w-full overflow-visible">
       <div className="min-h-screen bg-neutral-950 text-neutral-50 w-full">
@@ -27,21 +33,21 @@ export default function LiveBidding() {
               </div>
             </div>
             <div className="hidden items-center gap-1">
-              <Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4" variant="ghost">Platform</Button>
-              <Button className="font-semibold rounded-full text-neutral-50 text-sm leading-5 px-4" variant="ghost">Modes</Button>
-              <Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4" variant="ghost">Network</Button>
-              <Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4" variant="ghost">Story</Button>
-              <Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4" variant="ghost">Cities</Button>
+              <Link to="/" className="no-underline"><Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 hover:text-neutral-50 cursor-pointer" variant="ghost">Platform</Button></Link>
+              <Link to="/request" className="no-underline"><Button className="font-semibold rounded-full text-neutral-50 text-sm leading-5 px-4 cursor-pointer" variant="ghost">Modes</Button></Link>
+              <Link to="/dashboard" className="no-underline"><Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 hover:text-neutral-50 cursor-pointer" variant="ghost">Network</Button></Link>
+              <Link to="/tracking" className="no-underline"><Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 hover:text-neutral-50 cursor-pointer" variant="ghost">Story</Button></Link>
+              <Link to="/bidding" className="no-underline"><Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 hover:text-neutral-50 cursor-pointer" variant="ghost">Cities</Button></Link>
             </div>
             <div className="flex items-center gap-3">
               <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
                 <div className="size-7 font-semibold rounded-full bg-neutral-800 text-neutral-50 text-xs leading-4 flex justify-center items-center">AR</div>
                 <div className="font-medium text-sm leading-5">Ari</div>
               </div>
-              <Button className="font-semibold shadow-[0_0_30px_rgba(255,255,255,0.08)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4">
+              <Link to="/dashboard" className="no-underline"><Button className="font-semibold shadow-[0_0_30px_rgba(255,255,255,0.08)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 cursor-pointer">
                 <Send className="size-4 mr-2" />
                 My deliveries
-              </Button>
+              </Button></Link>
             </div>
           </div>
         </div>
@@ -77,28 +83,28 @@ export default function LiveBidding() {
                 <div className="grid gap-3">
                   <div className="uppercase text-[#a1a1a1] text-[11px] tracking-[5.6px]">Package / vehicle type</div>
                   <div className="grid grid-cols-2 gap-3">
-                    <Button className="rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14" variant="outline">
+                    <Button onClick={() => setVehicle("car")} className={`rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14 cursor-pointer${vehicle === "car" ? " ring-2 ring-cyan-400" : ""}`} variant="outline">
                       <CarFront className="size-4 text-cyan-400 mr-2" />
                       Car
                     </Button>
-                    <Button className="rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14" variant="outline">
-                      <FallbackComponent className="size-4 text-emerald-400 mr-2" />
+                    <Button onClick={() => setVehicle("bike")} className={`rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14 cursor-pointer${vehicle === "bike" ? " ring-2 ring-emerald-400" : ""}`} variant="outline">
+                      <Bike className="size-4 text-emerald-400 mr-2" />
                       Bike
                     </Button>
-                    <Button className="rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14" variant="outline">
+                    <Button onClick={() => setVehicle("moped")} className={`rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14 cursor-pointer${vehicle === "moped" ? " ring-2 ring-amber-400" : ""}`} variant="outline">
                       <Scooter className="size-4 text-amber-400 mr-2" />
                       Moped
                     </Button>
-                    <Button className="rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14" variant="outline">
+                    <Button onClick={() => setVehicle("tricycle")} className={`rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14 cursor-pointer${vehicle === "tricycle" ? " ring-2 ring-fuchsia-400" : ""}`} variant="outline">
                       <Truck className="size-4 text-fuchsia-400 mr-2" />
                       Tricycle
                     </Button>
-                    <Button className="rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14" variant="outline">
+                    <Button onClick={() => setVehicle("truck")} className={`rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14 cursor-pointer${vehicle === "truck" ? " ring-2 ring-blue-400" : ""}`} variant="outline">
                       <Truck className="size-4 text-blue-400 mr-2" />
                       Truck
                     </Button>
-                    <Button className="rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14" variant="outline">
-                      <FallbackComponent className="size-4 text-rose-400 mr-2" />
+                    <Button onClick={() => setVehicle("walker")} className={`rounded-2xl bg-neutral-950/40 text-sm leading-5 border-white/10 border-0 border-solid px-4 justify-start h-14 cursor-pointer${vehicle === "walker" ? " ring-2 ring-rose-400" : ""}`} variant="outline">
+                      <Footprints className="size-4 text-rose-400 mr-2" />
                       Walker
                     </Button>
                   </div>
@@ -141,8 +147,8 @@ export default function LiveBidding() {
                           4.9 rating
                         </div>
                         <div className="flex gap-2">
-                          <Button className="font-semibold rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4">Accept</Button>
-                          <Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4" variant="ghost">Decline</Button>
+                          <Button onClick={() => navigate("/confirm-pay")} className="font-semibold rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 cursor-pointer">Accept</Button>
+                          <Button onClick={() => alert("Bid declined")} className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 cursor-pointer" variant="ghost">Decline</Button>
                         </div>
                       </div>
                     </div>
@@ -166,8 +172,8 @@ export default function LiveBidding() {
                           Fastest response
                         </div>
                         <div className="flex gap-2">
-                          <Button className="font-semibold rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4">Accept</Button>
-                          <Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4" variant="ghost">Decline</Button>
+                          <Button onClick={() => navigate("/confirm-pay")} className="font-semibold rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 cursor-pointer">Accept</Button>
+                          <Button onClick={() => alert("Bid declined")} className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 cursor-pointer" variant="ghost">Decline</Button>
                         </div>
                       </div>
                     </div>
@@ -191,8 +197,8 @@ export default function LiveBidding() {
                           Best for fragile items
                         </div>
                         <div className="flex gap-2">
-                          <Button className="font-semibold rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4">Accept</Button>
-                          <Button className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4" variant="ghost">Decline</Button>
+                          <Button onClick={() => navigate("/confirm-pay")} className="font-semibold rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-4 cursor-pointer">Accept</Button>
+                          <Button onClick={() => alert("Bid declined")} className="rounded-full text-[#a1a1a1] text-sm leading-5 px-4 cursor-pointer" variant="ghost">Decline</Button>
                         </div>
                       </div>
                     </div>

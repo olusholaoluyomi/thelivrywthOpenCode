@@ -1,8 +1,12 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { Apple, Lock, LogIn, Mail, Send, Sparkles, SquareStack } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FallbackComponent } from "@/CustomComponents";
 
 export default function Login() {
+  const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <div className="bg-neutral-950 text-neutral-50 w-full min-h-screen overflow-visible">
       <div className="relative min-h-screen bg-neutral-950 text-neutral-50">
@@ -35,11 +39,11 @@ export default function Login() {
               <span className="transition-colors">Cities</span>
             </nav>
             <div className="flex items-center gap-4">
-              <span className="transition-colors text-[#a1a1a1] text-sm leading-5">Log in</span>
-              <Button className="font-semibold shadow-[0_0_28px_rgba(255,255,255,0.14)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 h-9">
+              <Link to="/login" className="transition-colors text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Log in</Link>
+              <Link to="/signup" className="no-underline"><Button className="font-semibold shadow-[0_0_28px_rgba(255,255,255,0.14)] rounded-full bg-neutral-200 text-neutral-900 text-sm leading-5 px-5 h-9">
                 <Send className="size-4 mr-2" />
                 Start delivering
-              </Button>
+              </Button></Link>
             </div>
           </div>
         </header>
@@ -69,8 +73,8 @@ export default function Login() {
                 <label className="uppercase text-[#a1a1a1] text-xs leading-4 tracking-[5.6px]">Password</label>
                 <div className="shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] rounded-2xl bg-neutral-950/40 border-white/10 border-1 border-solid flex px-4 items-center h-14">
                   <Lock className="size-4 text-[#a1a1a1] mr-3" />
-                  <input className="bg-transparent outline-none text-neutral-50 text-sm leading-5 w-full h-full" placeholder="Enter your password" />
-                  <button className="transition-colors font-medium text-[#a1a1a1] text-xs leading-4 ml-3">Show</button>
+                  <input type={showPassword ? "text" : "password"} className="bg-transparent outline-none text-neutral-50 text-sm leading-5 w-full h-full" placeholder="Enter your password" />
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="transition-colors font-medium text-[#a1a1a1] text-xs leading-4 ml-3 hover:text-neutral-50">{showPassword ? "Hide" : "Show"}</button>
                 </div>
               </div>
               <div className="flex pt-1 justify-between items-center">
@@ -78,9 +82,9 @@ export default function Login() {
                   <input type="checkbox" className="size-4 bg-transparent accent-primary rounded-sm border-white/20 border-0 border-solid" />
                   Remember me
                 </label>
-                <span className="transition-colors font-medium text-neutral-200 text-sm leading-5">Forgot password?</span>
+                <span className="transition-colors font-medium text-neutral-200 text-sm leading-5 cursor-pointer hover:text-white" onClick={() => alert("Password reset link sent!")}>Forgot password?</span>
               </div>
-              <Button className="font-semibold shadow-[0_0_36px_rgba(255,255,255,0.16)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 mt-2 w-full h-14">
+              <Button onClick={() => navigate("/dashboard")} className="font-semibold shadow-[0_0_36px_rgba(255,255,255,0.16)] rounded-2xl bg-neutral-200 text-neutral-900 text-base leading-6 mt-2 w-full h-14 cursor-pointer">
                 <LogIn className="size-4 mr-2" />
                 Log in
               </Button>
@@ -90,11 +94,11 @@ export default function Login() {
                 <div className="bg-white/10 flex-1 h-px" />
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline" className="rounded-2xl bg-neutral-950/30 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid h-12">
-                  <FallbackComponent className="size-4 mr-2" />
+                <Button variant="outline" onClick={() => alert("Google sign-in coming soon")} className="rounded-2xl bg-neutral-950/30 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid h-12 cursor-pointer">
+                  <span className="size-4 mr-2 inline-flex items-center justify-center font-bold text-sm">G</span>
                   Google
                 </Button>
-                <Button variant="outline" className="rounded-2xl bg-neutral-950/30 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid h-12">
+                <Button variant="outline" onClick={() => alert("Apple sign-in coming soon")} className="rounded-2xl bg-neutral-950/30 text-neutral-50 text-sm leading-5 border-white/10 border-0 border-solid h-12 cursor-pointer">
                   <Apple className="size-4 mr-2" />
                   Apple
                 </Button>
@@ -102,7 +106,7 @@ export default function Login() {
             </div>
             <div className="text-center text-[#a1a1a1] text-sm leading-5 mt-8">
               New to Livry?
-              <span className="transition-colors font-semibold text-neutral-200">Join the network</span>
+              <Link to="/signup" className="transition-colors font-semibold text-neutral-200 hover:text-white no-underline">Join the network</Link>
             </div>
           </div>
         </main>
