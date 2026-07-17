@@ -26,11 +26,11 @@ export default function Signup() {
             </div>
           </div>
           <nav className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-8">
-            <span className="relative text-neutral-50">Platform</span>
-            <span>Modes</span>
-            <span>Network</span>
-            <span>Story</span>
-            <span>Cities</span>
+            <Link to="/" className="relative text-neutral-50 hover:text-white no-underline">Platform</Link>
+            <Link to="/request" className="hover:text-neutral-50 no-underline">Modes</Link>
+            <Link to="/dashboard" className="hover:text-neutral-50 no-underline">Network</Link>
+            <Link to="/tracking" className="hover:text-neutral-50 no-underline">Story</Link>
+            <Link to="/bidding" className="hover:text-neutral-50 no-underline">Cities</Link>
           </nav>
           <div className="flex items-center gap-6">
             <Link to="/login" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Log in</Link>

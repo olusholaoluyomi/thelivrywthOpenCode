@@ -37,11 +37,11 @@ export default function ConfirmPay() {
                 </div>
               </div>
               <div className="hidden justify-center items-center gap-8">
-                <div className="text-[#a1a1a1] text-sm leading-5">Platform</div>
-                <div className="text-[#a1a1a1] text-sm leading-5">Modes</div>
-                <div className="font-semibold text-neutral-50 text-sm leading-5">Network</div>
-                <div className="text-[#a1a1a1] text-sm leading-5">Story</div>
-                <div className="text-[#a1a1a1] text-sm leading-5">Cities</div>
+                <Link to="/" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Platform</Link>
+                <Link to="/request" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Modes</Link>
+                <Link to="/dashboard" className="font-semibold text-neutral-50 text-sm leading-5 hover:text-white no-underline">Network</Link>
+                <Link to="/tracking" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Story</Link>
+                <Link to="/bidding" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Cities</Link>
               </div>
               <div className="flex items-center gap-3">
                 <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">

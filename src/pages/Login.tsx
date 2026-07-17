@@ -32,11 +32,11 @@ export default function Login() {
               </div>
             </div>
             <nav className="text-[#a1a1a1] text-sm leading-5 flex items-center gap-8">
-              <span className="font-semibold text-neutral-50">Platform</span>
-              <span className="transition-colors">Modes</span>
-              <span className="transition-colors">Network</span>
-              <span className="transition-colors">Story</span>
-              <span className="transition-colors">Cities</span>
+              <Link to="/" className="font-semibold text-neutral-50 hover:text-white no-underline">Platform</Link>
+              <Link to="/request" className="transition-colors hover:text-neutral-50 no-underline">Modes</Link>
+              <Link to="/dashboard" className="transition-colors hover:text-neutral-50 no-underline">Network</Link>
+              <Link to="/tracking" className="transition-colors hover:text-neutral-50 no-underline">Story</Link>
+              <Link to="/bidding" className="transition-colors hover:text-neutral-50 no-underline">Cities</Link>
             </nav>
             <div className="flex items-center gap-4">
               <Link to="/login" className="transition-colors text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Log in</Link>

@@ -43,11 +43,11 @@ export default function RequestDelivery() {
               </div>
             </div>
             <nav className="hidden items-center gap-8">
-              <span className="text-[#a1a1a1] text-sm leading-5">Platform</span>
-              <span className="font-semibold text-neutral-50 text-sm leading-5">Modes</span>
-              <span className="text-[#a1a1a1] text-sm leading-5">Network</span>
-              <span className="text-[#a1a1a1] text-sm leading-5">Story</span>
-              <span className="text-[#a1a1a1] text-sm leading-5">Cities</span>
+              <Link to="/" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Platform</Link>
+              <Link to="/request" className="font-semibold text-neutral-50 text-sm leading-5 hover:text-white no-underline">Modes</Link>
+              <Link to="/dashboard" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Network</Link>
+              <Link to="/tracking" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Story</Link>
+              <Link to="/bidding" className="text-[#a1a1a1] text-sm leading-5 hover:text-neutral-50 no-underline">Cities</Link>
             </nav>
             <div className="flex items-center gap-3">
               <div className="rounded-full bg-neutral-900 border-white/10 border-1 border-solid flex px-3 py-2 items-center gap-2">
